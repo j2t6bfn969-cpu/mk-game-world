@@ -22,9 +22,14 @@ func _physics_process(delta):
     )
 if direction.length() > 0.01:
     look_at(global_position + direction, Vector3.UP)
+@export var run_speed: float = 9.0
 
+    var current_speed = speed
 
-    velocity.x = direction.x * speed
-    velocity.z = direction.z * speed
+if Input.is_key_pressed(KEY_SHIFT):
+    current_speed = run_speed
+
+velocity.x = direction.x * current_speed
+velocity.z = direction.z * current_speed
 
     move_and_slide()
